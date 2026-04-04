@@ -1,0 +1,29 @@
+.env
+*.pem
+
+# Browser binaries
+chrome/
+
+# Python virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*.class
+
+# Environment variables
+.env
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

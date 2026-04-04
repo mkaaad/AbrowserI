@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>发送消息给BrowserUse</title>
+	<link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+	<div class="container">
+		<div class="input-group">
+			<textarea id="message" placeholder="" rows="5"></textarea>
+		</div>
+
+		<div class="loading-indicator" id="loading" style="display: none;">
+			<div class="loading-spinner"></div>
+			<span class="loading-text">BrowserUse执行中...</span>
+		</div>
+
+		<div class="button-group">
+			<button id="send">
+				<span class="btn-text">发送</span>
+				<div class="btn-progress"></div>
+			</button>
+			<button id="clear">清空</button>
+		</div>
+
+		<div class="status" id="status">系统就绪</div>
+	</div>
+	<script src="popup.js"></script>
+</body>
+
+</html>
