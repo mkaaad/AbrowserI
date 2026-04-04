@@ -38,47 +38,20 @@ AbrowserI/
 
 确保系统已安装：
 - Python 3.8+
-- Chrome 浏览器（建议下载到 `./chrome/chrome` 目录）
+- Chrome 浏览器（下载到 `./chrome` 目录）
 
 ### 2. 安装依赖
 
 ```bash
-pip install fastapi uvicorn browser-use psutil markdown python-dotenv
-```
-
-或创建 `requirements.txt` 文件：
-
-```txt
-fastapi==0.104.1
-uvicorn==0.24.0
-browser-use==0.1.0
-psutil==5.9.6
-markdown==3.5.1
-python-dotenv==1.0.0
-pydantic==2.5.0
+pip install -r requirements.txt
 ```
 
 ### 3. 配置 Chrome 浏览器
 
 将 Chrome 可执行文件放在项目根目录的 `chrome/` 文件夹中：
 
-```bash
-mkdir -p chrome
-# 将 Chrome 浏览器复制到 chrome/chrome
-# 或者下载 Chrome 并重命名
-```
-
 **注意**：在 `app/browser.py` 中可以修改 `BROWSER_PATH` 变量来指定浏览器路径。
 
-### 4. 环境变量
-
-创建 `.env` 文件配置 API 密钥：
-
-```env
-API_KEY=your_openai_api_key
-# 或者使用 DeepSeek
-# DPSK_API_KEY=your_deepseek_api_key
-```
 
 ## 运行
 
