@@ -1,6 +1,8 @@
 from contextlib import asynccontextmanager
+import logging
 import sys
 import os
+from app.result_capture import start_capture_final_result
 import threading
 import time
 
@@ -8,6 +10,18 @@ from fastapi import FastAPI
 from app.browser import start_browser, is_browser_running
 from app.api import init_udp_port, router
 import uvicorn
+def configure_logging_to_buffer(buffer):
+    logger = logging.getLogger()  # 根日志（捕获所有）
+    logger.handlers.clear()  # 清空默认处理器
+
+    # 创建一个输出到 buffer 的处理器
+    handler = logging.StreamHandler(buffer)
+    handler.setLevel(logging.INFO)
+    formatter = logging.Formatter('%(levelname)s:     %(message)s')
+    handler.setFormatter(formatter)
+
+    logger.addHandler(handler)
+    logger.setLevel(logging.INFO)
 # --------------------------
 # 创建 FastAPI 并挂载生命周期
 # --------------------------
@@ -60,6 +74,7 @@ app = FastAPI(lifespan=lifespan)
 app.include_router(router)
 if __name__ == "__main__":
     # 🔥 这里指定端口运行
+    start_capture_final_result()
     uvicorn.run(
         app="main:app",
         port=3000,  # 端口在这里！

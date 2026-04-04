@@ -4,6 +4,7 @@ body {
 	padding: 0;
 	background: #f8fafc;
 	min-width: 320px;
+	max-width: 400px;
 	height: 100vh;
 	display: flex;
 	justify-content: center;
@@ -18,6 +19,56 @@ body {
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
+}
+
+.header {
+	margin-bottom: 20px;
+}
+
+.header h1 {
+	margin: 0 0 12px 0;
+}
+
+.tab-switcher {
+	display: flex;
+	gap: 4px;
+	background: #f1f5f9;
+	border-radius: 8px;
+	padding: 4px;
+}
+
+.tab-btn {
+	flex: 1;
+	padding: 8px 12px;
+	border: none;
+	background: transparent;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #64748b;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.tab-btn:hover {
+	color: #475569;
+	background: #e2e8f0;
+}
+
+.tab-btn.active {
+	color: #6366f1;
+	background: white;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tab-content {
+	display: none;
+	flex: 1;
+	flex-direction: column;
+}
+
+.tab-content.active {
+	display: flex;
 }
 
 h1 {
@@ -101,48 +152,97 @@ button {
 	background: #e2e8f0;
 }
 
-.btn-progress {
-	position: absolute;
-	bottom: 0;
-	left: 0;
-	height: 4px;
-	background: rgba(255, 255, 255, 0.3);
-	width: 0%;
-	display: none;
-}
 
-.loading-indicator {
+
+.log-container {
+	flex: 1;
 	display: flex;
-	align-items: center;
-	gap: 10px;
-	padding: 12px;
-	background: #eff6ff;
-	border-radius: 10px;
-	margin-bottom: 15px;
-}
-
-.loading-spinner {
-	width: 18px;
-	height: 18px;
-	border: 2px solid #6366f1;
-	border-top: 2px solid transparent;
-	border-radius: 50%;
-	animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-	to {
-		transform: rotate(360deg);
-	}
-}
-
-.status {
-	text-align: center;
-	font-size: 12px;
-	color: #64748b;
-	padding: 10px;
+	flex-direction: column;
 	background: #f8fafc;
+	border-radius: 12px;
+	border: 1px solid #e2e8f0;
+	overflow: hidden;
+}
+
+
+
+.log-content {
+	flex: 1;
+	padding: 12px 16px;
+	overflow-y: auto;
+	max-height: 250px;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #334155;
+}
+
+.log-entry {
+	margin-bottom: 6px;
+	padding: 4px 0;
+	border-bottom: 1px solid #f1f5f9;
+}
+
+.log-entry:last-child {
+	border-bottom: none;
+}
+
+.log-timestamp {
+	color: #94a3b8;
+	font-size: 10px;
+	margin-right: 8px;
+}
+
+.log-message {
+	word-break: break-word;
+}
+
+/* Log结果样式 */
+.log-result {
+	padding: 16px;
+	font-size: 14px;
+	line-height: 1.6;
+	color: #334155;
+}
+
+.log-result h1, .log-result h2, .log-result h3, .log-result h4 {
+	margin-top: 1.2em;
+	margin-bottom: 0.6em;
+	color: #1e293b;
+}
+
+.log-result p {
+	margin-bottom: 1em;
+}
+
+.log-result ul, .log-result ol {
+	margin-bottom: 1em;
+	padding-left: 1.5em;
+}
+
+.log-result code {
+	background: #f1f5f9;
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+	font-size: 12px;
+}
+
+.log-result pre {
+	background: #1e293b;
+	color: #e2e8f0;
+	padding: 12px;
 	border-radius: 8px;
-	border: 1px solid #f1f5f9;
-	margin-top: auto;
+	overflow-x: auto;
+	margin-bottom: 1em;
+	font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+	font-size: 12px;
+}
+
+.log-result blockquote {
+	border-left: 3px solid #6366f1;
+	padding-left: 12px;
+	margin-left: 0;
+	color: #475569;
+	font-style: italic;
 }
